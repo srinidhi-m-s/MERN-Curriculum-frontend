@@ -5,7 +5,7 @@ import { AuthProvider } from "./context/AuthProvider";
 import { ProtectedRoute } from "./routes/ProtectedRoutes";
 import { AppLayout } from "./components/layout/AppLayout";
 
-import { RegisterPage } from "./pages/RegisterPage";
+
 import { StudentPage } from "./pages/StudentPage";
 import { StudentAddPage } from "./pages/StudentAddPage";
 import { StudentEditPage } from "./pages/StudentEditPage";
@@ -22,7 +22,6 @@ function App() {
           <Routes>
             {/* Public routes */}
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
             {/* Protected routes */}
             <Route
               element={
