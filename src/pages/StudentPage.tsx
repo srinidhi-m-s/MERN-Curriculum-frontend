@@ -3,14 +3,14 @@ import { Link } from "react-router-dom";
 import { StudentList } from "../components/students/StudentList";
 import { useStudents } from "../hooks/useStudents";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input"; // Import shadcn Input
-import type { Student } from "../types/Student"; // Adjust path as needed
+import { Input } from "@/components/ui/input";
+import type { Student } from "../types/Student"; 
 
 export const StudentPage = () => {
   const { data, isLoading, isError, deleteStudent } = useStudents();
   const [filter, setFilter] = useState("");
 
-  // Filter students by name (case-insensitive)
+  //filter students
   const filteredStudents = useMemo(() => {
     return data
       ? data.filter((student: Student) =>

@@ -32,17 +32,9 @@ export const useStudents = () => {
       return { previousStudents };
     },
 
-    //Rollback on error
-    onError: (_error, _id, context) => {
-      if (context?.previousStudents) {
-        queryClient.setQueryData(["students"], context.previousStudents);
-      }
-    },
-
-    //Ensure sync with server
-    onSettled: () => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["students"] });
-    }
+    },
   });
   const updateStudentMutation = useMutation({
     mutationFn: ({ id, data }: { id: string; data: Omit<Student, "id"> }) =>
